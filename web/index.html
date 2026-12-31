@@ -4,6 +4,30 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>EdgeDeck</title>
+  <script>
+    // A stylesheet or script did not load (the server was just restarting): wait until the server answers again and
+    // load the whole page once more. At most 5 times in a row, so a file that is really missing causes no endless loop.
+    (function () {
+      var KEY = "edgedeck.loadRetries", waiting = false;
+      function count(n) {
+        try { if (n !== undefined) sessionStorage.setItem(KEY, String(n)); return Number(sessionStorage.getItem(KEY)) || 0; } catch (e) { return 5; }
+      }
+      function whenServerAnswers() {
+        fetch("/app.css", { cache: "no-store" }).then(function (r) {
+          if (!r.ok) throw new Error(String(r.status));
+          location.reload();
+        }).catch(function () { setTimeout(whenServerAnswers, 1000); });
+      }
+      window.addEventListener("error", function (ev) {
+        var tag = ev.target && ev.target.tagName;
+        if ((tag !== "LINK" && tag !== "SCRIPT") || waiting || count() >= 5) return;
+        waiting = true;
+        count(count() + 1);
+        setTimeout(whenServerAnswers, 500);
+      }, true);
+      window.addEventListener("load", function () { setTimeout(function () { if (!waiting) count(0); }, 3000); });
+    })();
+  </script>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="/app.css" />
 </head>
