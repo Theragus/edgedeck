@@ -141,6 +141,7 @@ Gespeichert wird in `layout.json`. Ohne diese Datei gilt das Standardlayout aus 
 - `edgedeck.config.json`: Port, aktive Module und Einstellungen. Nach Änderungen `neustart.cmd` ausführen.
 - `edgedeck.local.json`: optional, für persönliche Werte (siehe Einrichten). Git ignoriert diese Datei.
 - `layout.json`: das gespeicherte Layout.
+- `AGENTS.md`: Projektregeln für KI-Assistenten. `CLAUDE.md` verweist nur darauf.
 - `claude-feed.json`: Meldungen von Claude für das Claude-Widget. Git ignoriert diese Datei.
 - `logs/`: kleine Diagnoseprotokolle ohne Nachrichteninhalte. Das Server-Protokoll liegt in
   `%LOCALAPPDATA%\EdgeDeck\logs\server.log`.
