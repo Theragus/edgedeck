@@ -1,0 +1,14 @@
+{
+  "name": "edgedeck",
+  "version": "0.1.0",
+  "description": "Local touch dashboard for the CORSAIR XENEON EDGE (German UI).",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node --watch-path=server --watch-path=modules server/index.js"
+  },
+  "engines": { "node": ">=22" },
+  "dependencies": {
+    "ws": "^8.23.4"
+  }
+}

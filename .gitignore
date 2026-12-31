@@ -1,0 +1,20 @@
+# installed by npm (package-lock.json is committed)
+node_modules/
+
+# module diagnostics (logs/<module>.log, server-errors.log)
+logs/
+
+# personal: own settings, private notes for Claude, messages in the Claude widget
+edgedeck.local.json
+CLAUDE.local.md
+claude-feed.json
+
+# built by mouse-guard/build.ps1
+mouse-guard/bin/
+
+# temp files from the atomic layout.json write
+*.tmp
+
+# secrets never live in this folder (they are in %APPDATA%\edgedeck), but just in case
+secrets.json
+.env

@@ -1,0 +1,44 @@
+{
+  "port": 47800,
+  "modules": [
+    "weather",
+    "discord",
+    "media",
+    "claude",
+    "steam",
+    "winnotify",
+    "phone",
+    "timer",
+    "pc"
+  ],
+  "pc": {
+    "pollMs": 2000
+  },
+  "weather": {
+    "location": "Berlin",
+    "countryCode": "DE",
+    "latitude": null,
+    "longitude": null,
+    "refreshMinutes": 10
+  },
+  "discord": {
+    "notifications": true
+  },
+  "media": {
+    "pollMs": 700
+  },
+  "steam": {
+    "pollMs": 2000,
+    "steamPath": ""
+  },
+  "winnotify": {
+    "pollMs": 1500,
+    "skipApps": [
+      "Discord"
+    ]
+  },
+  "phone": {
+    "pollSeconds": 30,
+    "name": ""
+  }
+}

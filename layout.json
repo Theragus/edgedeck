@@ -1,0 +1,105 @@
+{
+  "version": 3,
+  "pages": [
+    {
+      "id": "uebersicht",
+      "name": "Übersicht",
+      "icon": "home",
+      "widgets": [
+        {
+          "id": "clock",
+          "size": "m",
+          "cols": 3,
+          "rows": 2,
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "weather",
+          "size": "m",
+          "cols": 5,
+          "rows": 2,
+          "col": 3,
+          "row": 0
+        },
+        {
+          "id": "discord",
+          "size": "m",
+          "cols": 4,
+          "rows": 2,
+          "col": 8,
+          "row": 0
+        }
+      ]
+    },
+    {
+      "id": "wiedergabe",
+      "name": "Wiedergabe & Claude",
+      "icon": "music",
+      "widgets": [
+        {
+          "id": "media",
+          "size": "m",
+          "cols": 7,
+          "rows": 2,
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "claude",
+          "size": "m",
+          "cols": 5,
+          "rows": 2,
+          "col": 7,
+          "row": 0
+        }
+      ]
+    },
+    {
+      "id": "steam",
+      "name": "Steam",
+      "icon": "play",
+      "widgets": [
+        {
+          "id": "phone",
+          "size": "m",
+          "cols": 3,
+          "rows": 2,
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "recent",
+          "size": "m",
+          "cols": 6,
+          "rows": 2,
+          "col": 6,
+          "row": 0
+        }
+      ]
+    },
+    {
+      "id": "seite-mxdofnez",
+      "name": "Seite 4",
+      "icon": "grid",
+      "widgets": [
+        {
+          "id": "pc",
+          "size": "m",
+          "cols": 4,
+          "rows": 2,
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "steam",
+          "size": "s",
+          "cols": 4,
+          "rows": 1,
+          "col": 8,
+          "row": 0
+        }
+      ]
+    }
+  ]
+}

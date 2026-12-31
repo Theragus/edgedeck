@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EdgeDeck</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/app.css" />
+</head>
+<body>
+  <!-- Seiten: horizontal wischen. Jede Seite = 12 Spalten x 2 Reihen. data-sizes: Größen je Widget (S/M/L = Spalten x Reihen).
+       Dieser Aufbau ist das Standard-Layout. Ein im Bearbeiten-Modus gespeichertes Layout (layout.json)
+       ordnet dieselben Panels beim Laden neu an (layout.js). -->
+  <main class="pager" id="pager">
+    <section class="page" data-page-id="uebersicht" data-name="Übersicht" data-page-icon="clock">
+      <!-- Uhr & Datum -->
+      <section class="panel" id="p-clock" data-label="Uhr" data-sizes="s:3x1,m:3x2" data-size="m">
+        <div class="panel-title"><span class="pt-icon" data-icon="clock"></span><span>Uhrzeit</span><span class="pt-sub"></span></div>
+        <div class="clock">
+          <div class="clock-time"><span id="clockHM">--:--</span><span class="clock-sec" id="clockS">--</span></div>
+          <div class="clock-date" id="clockDate"></div>
+          <div class="clock-sub" id="clockSub"></div>
+        </div>
+      </section>
+      <!-- Wetter -->
+      <section class="panel" id="p-weather" data-label="Wetter" data-sizes="s:4x1,m:5x2" data-size="m">
+        <div class="panel-title"><span class="pt-icon" data-icon="weather"></span><span>Wetter</span><span class="pt-sub" id="wxPlace"></span></div>
+        <div class="wx-now">
+          <button type="button" class="wx-cur" id="wxNow" aria-label="Wetter aktualisieren">
+            <span class="wx-icon" id="wxIcon"></span>
+            <div class="wx-main">
+              <div class="wx-temp" id="wxTemp">--°</div>
+              <div class="wx-text" id="wxText">Wetter wird geladen …</div>
+            </div>
+          </button>
+          <button type="button" class="aq-gauge" id="aqGauge" aria-label="Luftqualität" hidden="hidden">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="50" class="aq-seg" stroke="#50f0e6" stroke-dasharray="44.62 314.16" stroke-dashoffset="-0.00" transform="rotate(135 60 60)"/>
+              <circle cx="60" cy="60" r="50" class="aq-seg" stroke="#50ccaa" stroke-dasharray="44.62 314.16" stroke-dashoffset="-47.12" transform="rotate(135 60 60)"/>
+              <circle cx="60" cy="60" r="50" class="aq-seg" stroke="#f0e641" stroke-dasharray="44.62 314.16" stroke-dashoffset="-94.25" transform="rotate(135 60 60)"/>
+              <circle cx="60" cy="60" r="50" class="aq-seg" stroke="#ff5050" stroke-dasharray="44.62 314.16" stroke-dashoffset="-141.37" transform="rotate(135 60 60)"/>
+              <circle cx="60" cy="60" r="50" class="aq-seg" stroke="#c0304a" stroke-dasharray="44.62 314.16" stroke-dashoffset="-188.50" transform="rotate(135 60 60)"/>
+              <circle cx="60" cy="60" r="50" class="aq-val" id="aqArc" stroke-dasharray="0 314.16" transform="rotate(135 60 60)"/>
+              <circle cx="60" cy="60" r="6" class="aq-dot" id="aqDot"/>
+            </svg>
+            <span class="aq-cap">LQI</span>
+            <span class="aq-num" id="aqNum">--</span>
+            <span class="aq-label" id="aqLabel"></span>
+          </button>
+          <div class="wx-meta">
+            <div id="wxFeels"></div>
+            <div id="wxWind"></div>
+            <div id="wxSun"></div>
+          </div>
+        </div>
+        <div class="wx-label" id="wxHoursLabel"></div>
+        <div class="wx-hours" id="wxHours"></div>
+        <div class="wx-days" id="wxDays"></div>
+        <div class="wx-updated" id="wxUpdated"></div>
+      </section>
+      <!-- Discord -->
+      <section class="panel" id="p-discord" data-label="Discord" data-sizes="s:4x1,m:4x2,l:6x2" data-size="m">
+        <div class="panel-title"><span class="pt-icon" data-icon="voice"></span><span>Discord</span><span class="pt-sub" id="dcHeaderSub"></span></div>
+        <div class="dc-status" id="dcStatus" hidden="hidden">
+          <div class="dc-status-title" id="dcStatusTitle"></div>
+          <div class="dc-status-text" id="dcStatusText"></div>
+          <button type="button" class="pill" id="dcStatusAction" hidden="hidden"></button>
+        </div>
+        <div class="dc-main" id="dcMain" hidden="hidden">
+          <div class="dc-chan">
+            <span class="conn-dot" id="dcDot"></span>
+            <div class="dc-chan-text"><div class="dc-chan-name" id="dcChanName"></div><div class="dc-chan-sub" id="dcChanSub"></div></div>
+          </div>
+          <div class="dc-members" id="dcMembers"></div>
+          <div class="dc-idle" id="dcIdle" hidden="hidden">
+            <div>Du bist in keinem Sprachkanal.</div>
+            <button type="button" class="pill accent" data-dc="openBrowser">Kanäle anzeigen</button>
+          </div>
+          <div class="dc-controls">
+            <button type="button" class="ctl" id="dcMute" data-dc="toggleMute" aria-label="Stummschalten"></button>
+            <button type="button" class="ctl" id="dcDeaf" data-dc="toggleDeaf" aria-label="Taub schalten"></button>
+            <span class="spacer"></span>
+          <button type="button" class="ctl" id="dcBrowse" data-dc="openBrowser" aria-label="Kanäle"></button>
+            <button type="button" class="ctl danger" id="dcLeave" data-dc="leave" aria-label="Verlassen"></button>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section class="page" data-page-id="wiedergabe" data-name="Wiedergabe &amp; Claude" data-page-icon="music">
+      <!-- Wiedergabe -->
+      <section class="panel" id="p-media" data-label="Wiedergabe" data-sizes="s:5x1,m:7x2" data-size="m">
+        <div class="panel-title"><span class="pt-icon" data-icon="music"></span><span>Wiedergabe</span><span class="pt-sub" id="mdApp"></span></div>
+        <div class="md-empty" id="mdEmpty">Es wird gerade nichts abgespielt.</div>
+        <div class="md-main" id="mdMain" hidden="hidden">
+          <button type="button" class="md-art" id="mdArtWrap" data-md="playPause" aria-label="Wiedergabe/Pause">
+            <img id="mdArtBg" class="md-art-bg" alt="" />
+            <img id="mdArt" class="md-art-img" alt="" />
+            <span class="md-art-ph" data-icon="music"></span>
+            <span class="md-art-paused" data-icon="play"></span>
+          </button>
+          <div class="md-side">
+            <div class="md-info">
+              <div class="md-title" id="mdTitle"></div>
+              <div class="md-artist" id="mdArtist"></div>
+            </div>
+            <div class="md-progress" id="mdProgress">
+              <span id="mdPos">0:00</span>
+              <button type="button" class="md-bar" id="mdBar" aria-label="Position"><span class="md-bar-track"><span class="md-bar-fill" id="mdBarFill"></span></span></button>
+              <span id="mdDur">0:00</span>
+            </div>
+            <div class="md-controls">
+              <button type="button" class="ctl big" data-md="previous" id="mdPrev" aria-label="Zurück"></button>
+              <button type="button" class="ctl big accent" data-md="playPause" id="mdPlay" aria-label="Wiedergabe/Pause"></button>
+              <button type="button" class="ctl big" data-md="next" id="mdNext" aria-label="Weiter"></button>
+            </div>
+            <div class="md-sessions" id="mdSessions"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Claude -->
+      <section class="panel" id="p-claude" data-label="Claude" data-sizes="s:4x1,m:5x2" data-size="m">
+        <div class="panel-title"><span class="pt-icon" data-icon="spark"></span><span>Claude</span><span class="pt-sub" id="clSub"></span></div>
+        <div class="cl-actions">
+          <button type="button" class="cl-ask" data-cl-action="newChat"><span class="cl-ask-ico" data-icon="spark"></span><span class="cl-btn-label">Claude fragen</span></button>
+          <button type="button" class="cl-round" data-cl-action="dictate" aria-label="Diktieren (Test)"><span class="cl-round-ico" data-icon="voice"></span><span class="cl-btn-label" hidden="hidden">Diktieren</span></button>
+          <button type="button" class="cl-round" data-cl-action="newCode" aria-label="Neue Code-Sitzung"><span class="cl-round-ico" data-icon="code"></span><span class="cl-btn-label" hidden="hidden">Code</span></button>
+        </div>
+        <div class="cl-section">Wartet auf dich</div>
+        <div class="cl-list" id="clList"></div>
+      </section>
+    </section>
+    <section class="page" data-page-id="steam" data-name="Steam" data-page-icon="play">
+      <!-- Steam-Downloads -->
+      <section class="panel" id="p-steam" data-label="Downloads" data-sizes="s:4x1,m:6x2" data-size="m">
+        <div class="panel-title"><span class="pt-icon" data-icon="download"></span><span>Steam-Downloads</span><span class="pt-sub" id="stSub"></span></div>
+        <div class="st-list" id="stList"></div>
+      </section>
+
+      <!-- Zuletzt gespielt -->
+      <section class="panel" id="p-recent" data-label="Spiele" data-sizes="s:5x1,m:6x2,l:10x2" data-size="m">
+        <div class="panel-title"><span class="pt-icon" data-icon="play"></span><span>Zuletzt gespielt</span><span class="pt-sub">Antippen startet das Spiel</span></div>
+        <div class="rg-list" id="rgList"></div>
+      </section>
+    </section>
+  </main>
+  <!-- Panels, die gerade auf keiner Seite liegen (im Bearbeiten-Modus entfernt) -->
+  <div id="widgetStore" hidden="hidden">
+    <!-- PC-Auslastung: CPU, RAM, NVIDIA-GPU (nicht im Standard-Layout; im Bearbeiten-Modus hinzufügen) -->
+    <section class="panel" id="p-pc" data-label="PC-Auslastung" data-sizes="s:3x1,m:4x2" data-size="s">
+      <div class="panel-title"><span class="pt-icon" data-icon="chip"></span><span>PC</span><span class="pt-sub" id="pcSub"></span></div>
+      <div class="pc-main">
+        <div class="pc-meter pc-cpu" id="pcCpu">
+          <div class="pc-top"><span class="pc-label">CPU</span><span class="pc-val"><b id="pcCpuVal">–</b><small>%</small></span></div>
+          <div class="pc-bar"><span id="pcCpuBar"></span></div>
+          <svg class="pc-spark" viewBox="0 0 29 100" preserveAspectRatio="none" aria-hidden="true"><polygon id="pcCpuArea"></polygon><polyline id="pcCpuLine"></polyline></svg>
+          <div class="pc-cores" id="pcCores"></div>
+          <div class="pc-meta" id="pcCpuMeta"></div>
+        </div>
+        <div class="pc-meter pc-gpu" id="pcGpu" hidden="hidden">
+          <div class="pc-top"><span class="pc-label">GPU</span><span class="pc-temp" id="pcGpuTemp"></span><span class="pc-val"><b id="pcGpuVal">–</b><small>%</small></span></div>
+          <div class="pc-bar"><span id="pcGpuBar"></span></div>
+          <svg class="pc-spark" viewBox="0 0 29 100" preserveAspectRatio="none" aria-hidden="true"><polygon id="pcGpuArea"></polygon><polyline id="pcGpuLine"></polyline></svg>
+          <div class="pc-meta" id="pcGpuMeta"></div>
+        </div>
+      </div>
+    </section>
+    <!-- Timer (nicht im Standard-Layout; im Bearbeiten-Modus hinzufügen) -->
+    <section class="panel" id="p-timer" data-label="Timer" data-sizes="s:3x1,m:4x2" data-size="s">
+      <div class="panel-title"><span class="pt-icon" data-icon="timer"></span><span>Timer</span><span class="pt-sub" id="tmSub"></span></div>
+      <div class="tm-main">
+        <button type="button" class="tm-step" data-tm="minus" aria-label="Eine Minute weniger"><span data-icon="minus"></span></button>
+        <div class="tm-time" id="tmTime">10:00</div>
+        <button type="button" class="tm-step" data-tm="plus" aria-label="Eine Minute mehr"><span data-icon="plus"></span></button>
+      </div>
+      <div class="tm-bar" id="tmBar"><span class="tm-fill" id="tmFill"></span></div>
+      <div class="tm-row">
+        <div class="tm-recent" id="tmRecent"></div>
+        <span class="spacer"></span>
+        <button type="button" class="tm-btn" data-tm="add" id="tmAdd" aria-label="Eine Minute dazu">+1</button>
+        <button type="button" class="tm-btn" data-tm="cancel" id="tmCancel" aria-label="Abbrechen"><span data-icon="close"></span></button>
+        <button type="button" class="tm-btn tm-go" data-tm="go" id="tmGo" aria-label="Start"><span id="tmGoIco" data-icon="play"></span></button>
+      </div>
+    </section>
+    <!-- Smartphone (nicht im Standard-Layout; im Bearbeiten-Modus hinzufügen) -->
+    <section class="panel" id="p-phone" data-label="Handy" data-sizes="s:3x1,m:3x2" data-size="s">
+      <div class="panel-title"><span class="pt-icon" data-icon="phone"></span><span>Smartphone</span><span class="pt-sub" id="phSub"></span></div>
+      <button type="button" class="ph-main" data-ph="open" aria-label="Smartphone-Link öffnen">
+        <span class="ph-head">
+          <span class="ph-info">
+            <span class="ph-name" id="phName">Kein Smartphone gefunden</span>
+            <span class="ph-bt" id="phBt"><span class="ph-dot"></span><span id="phBtText"></span></span>
+          </span>
+          <span class="ph-bat" id="phBat" hidden="hidden">
+            <span class="ph-bat-shell"><span class="ph-bat-fill" id="phBatFill"></span></span>
+            <span class="ph-bat-pct" id="phBatPct"></span>
+          </span>
+        </span>
+        <span class="ph-notes" id="phNotes"></span>
+        <span class="ph-empty" id="phEmpty">Keine neuen Meldungen</span>
+        <span class="ph-more" id="phMore" hidden="hidden"></span>
+      </button>
+    </section>
+  </div>
+
+  <!-- Seitenanzeige: Punkte (immer) + Minikarte mit Sichtfenster (beim Wischen) -->
+  <nav class="pager-dots" id="pagerDots"></nav>
+  <!-- rechte Leiste außerhalb der Panels -->
+  <aside class="rail">
+    <button type="button" class="nt-bell" id="ntBell" aria-label="Benachrichtigungen"><span class="nt-bell-ico" data-icon="bell"></span><span class="nt-count" id="ntCount" hidden="hidden">0</span></button>
+    <nav class="rail-pages" id="railPages"></nav>
+    <div class="rail-bottom">
+      <button type="button" class="rail-edit" id="railEdit" aria-label="Layout bearbeiten"><span data-icon="pencil"></span></button>
+      <button type="button" class="rail-power" id="railPower" aria-label="PC herunterfahren"><span data-icon="power"></span></button>
+    </div>
+  </aside>
+
+  <!-- Bearbeiten-Modus: Leiste unten -->
+  <div class="ed-bar" id="edBar" hidden="hidden">
+    <button type="button" class="ed-page-btn" data-edb="page" aria-label="Seite bearbeiten">
+      <span class="ed-page-ico" id="edPageIco"></span>
+      <span class="ed-page-text"><span class="ed-page-name" id="edPageName"></span><span class="ed-page-pos" id="edPagePos"></span></span>
+      <span class="ed-page-more" data-icon="pencil"></span>
+    </button>
+    <span class="ed-cols" id="edCols"></span>
+    <span class="spacer"></span>
+    <button type="button" class="pill ed-btn" data-edb="widget"><span class="ed-btn-ico" data-icon="plus"></span>Widget</button>
+    <button type="button" class="pill ed-btn" data-edb="addPage"><span class="ed-btn-ico" data-icon="plus"></span>Seite</button>
+    <button type="button" class="pill ed-btn" data-edb="reset" id="edReset">Standard</button>
+    <button type="button" class="pill ed-btn" data-edb="cancel">Abbrechen</button>
+    <button type="button" class="pill ed-btn accent" data-edb="done" id="edDone">Fertig</button>
+  </div>
+
+  <!-- Bearbeiten-Modus: Widget hinzufügen -->
+  <div class="sheet" id="edPalette" hidden="hidden">
+    <div class="sheet-card ed-pal-card">
+      <div class="sheet-row"><div class="sheet-title" id="edPalTitle">Widget hinzufügen</div><span class="spacer"></span><button type="button" class="pill" data-edp="close">Schließen</button></div>
+      <div class="ed-pal-list" id="edPalList"></div>
+    </div>
+  </div>
+
+  <!-- Bearbeiten-Modus: Seite bearbeiten -->
+  <div class="sheet" id="edPageSheet" hidden="hidden">
+    <div class="sheet-card ed-ps-card">
+      <div class="sheet-row"><div class="sheet-title">Seite bearbeiten</div><span class="spacer"></span><button type="button" class="pill accent" data-eds="close">Fertig</button></div>
+      <label class="ed-ps-label" for="edPsName">Name</label>
+      <input type="text" class="ed-ps-name" id="edPsName" maxlength="40" autocomplete="off" spellcheck="false" />
+      <div class="ed-ps-label">Symbol in der rechten Leiste</div>
+      <div class="ed-ps-icons" id="edPsIcons"></div>
+      <div class="sheet-row ed-ps-actions">
+        <button type="button" class="pill ed-btn" data-eds="left"><span class="ed-btn-ico" data-icon="chevLeft"></span>Nach links</button>
+        <button type="button" class="pill ed-btn" data-eds="right">Nach rechts<span class="ed-btn-ico after" data-icon="chevRight"></span></button>
+        <span class="spacer"></span>
+        <button type="button" class="pill ed-btn ed-del" data-eds="delete" id="edPsDelete"><span class="ed-btn-ico" data-icon="trash"></span><span id="edPsDeleteText">Seite löschen</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Overlay (Herunterfahren) -->
+  <div class="sheet" id="pwSheet" hidden="hidden">
+    <div class="sheet-card pw-card">
+      <div class="pw-ask" id="pwAsk">
+        <div class="sheet-title">PC ausschalten?</div>
+        <div class="pw-text">Nicht gespeicherte Arbeit in offenen Programmen kann verloren gehen.</div>
+        <div class="pw-buttons">
+          <button type="button" class="pill pw-cancel" data-pw="close">Abbrechen</button>
+          <button type="button" class="pill pw-restart" data-pw="restart"><span class="pw-ico" data-icon="restart"></span>Neustart</button>
+          <button type="button" class="pill danger pw-go" data-pw="confirm"><span class="pw-ico" data-icon="power"></span>Herunterfahren</button>
+        </div>
+      </div>
+      <div class="pw-running" id="pwRunning" hidden="hidden">
+        <div class="sheet-title" id="pwRunTitle">PC wird heruntergefahren</div>
+        <div class="pw-count" id="pwCount">10</div>
+        <div class="pw-buttons"><button type="button" class="pill pw-cancel" data-pw="abort">Abbrechen</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="minimap" id="minimap"><div class="mm-pages" id="mmPages"></div><div class="mm-window" id="mmWindow"></div></div>
+
+  <!-- Overlays (Discord) -->
+  <div class="sheet" id="dcUserSheet" hidden="hidden">
+    <div class="sheet-card user-card">
+      <span class="sheet-avatar"><span class="av-initials" id="dcUserInitials"></span><img class="av" id="dcUserAvatar" alt="" /></span>
+      <div class="sheet-body">
+        <div class="sheet-title" id="dcUserName"></div>
+        <label class="big-slider"><span class="mini-ico" data-icon="speaker"></span><input type="range" min="0" max="200" id="dcUserVol" /><span class="big-val" id="dcUserVolVal"></span></label>
+        <div class="sheet-row">
+          <button type="button" class="pill" id="dcUserMute" data-dc="toggleUserMute">Für mich stummschalten</button>
+          <button type="button" class="pill" data-dc="resetUserVolume">100 %</button>
+          <span class="spacer"></span>
+          <button type="button" class="pill" data-dc="closeSheet">Fertig</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="sheet" id="dcBrowserSheet" hidden="hidden">
+    <div class="sheet-card browser-card">
+      <div class="sheet-row"><div class="sheet-title">Sprachkanäle</div><span class="spacer"></span><button type="button" class="pill" data-dc="closeSheet">Schließen</button></div>
+      <div class="browser-cols"><div class="guilds" id="dcGuilds"></div><div class="channels" id="dcChannels"></div></div>
+    </div>
+  </div>
+
+  <!-- Overlay (Luftqualität) -->
+  <div class="sheet" id="aqSheet" hidden="hidden">
+    <div class="sheet-card aq-card">
+      <div class="sheet-row"><div class="sheet-title" id="aqSheetTitle">Luftqualität</div><span class="spacer"></span><button type="button" class="pill" data-aq="close">Schließen</button></div>
+      <div class="aq-top">
+        <span class="aq-big" id="aqSheetNum">--</span>
+        <div><div class="aq-big-label" id="aqSheetLabel"></div><div class="aq-sub">Europäischer Luftqualitätsindex (0–100+)</div></div>
+      </div>
+      <div class="aq-values">
+        <div class="aq-v"><div class="n">Feinstaub PM2,5</div><div class="x" id="aqPm25">–</div></div>
+        <div class="aq-v"><div class="n">Feinstaub PM10</div><div class="x" id="aqPm10">–</div></div>
+        <div class="aq-v"><div class="n">Stickstoffdioxid NO₂</div><div class="x" id="aqNo2">–</div></div>
+        <div class="aq-v"><div class="n">Ozon O₃</div><div class="x" id="aqO3">–</div></div>
+      </div>
+      <div class="aq-scale" id="aqScale"></div>
+      <div class="aq-source" id="aqSource"></div>
+    </div>
+  </div>
+
+  <!-- Overlay (Claude) -->
+  <div class="sheet" id="clSheet" hidden="hidden">
+    <div class="sheet-card cl-sheet-card">
+      <div class="cl-sheet-kind" id="clSheetKind"></div>
+      <div class="sheet-title" id="clSheetTitle"></div>
+      <div class="cl-sheet-text" id="clSheetText"></div>
+      <div class="sheet-row"><span class="spacer"></span><button type="button" class="pill" data-cl="close">Schließen</button></div>
+    </div>
+  </div>
+
+  <!-- Overlay (Benachrichtigungen) -->
+  <div class="sheet" id="ntSheet" hidden="hidden">
+    <div class="sheet-card nt-card">
+      <div class="sheet-row nt-head">
+        <div class="sheet-title">Benachrichtigungen</div>
+        <span class="nt-chip" id="ntChip" hidden="hidden"></span>
+        <span class="spacer"></span>
+        <div class="nt-switches" id="ntSwitches"></div>
+        <span class="nt-sep"></span>
+        <button type="button" class="nt-ibtn" data-nt="readAll" aria-label="Alle gelesen"><span data-icon="checks"></span></button>
+        <button type="button" class="nt-ibtn danger" data-nt="clear" aria-label="Leeren"><span data-icon="trash"></span></button>
+        <button type="button" class="nt-ibtn" data-nt="close" aria-label="Schließen"><span data-icon="close"></span></button>
+      </div>
+      <div class="nt-list" id="ntList"></div>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts"></div>
+  <div class="offline" id="offline" hidden="hidden">Verbindung zum EdgeDeck-Server getrennt – verbinde neu …</div>
+
+  <script src="/icons.js"></script>
+  <script src="/notifications.js"></script>
+  <script src="/app.js"></script>
+  <script src="/layout-data.js"></script>
+  <script src="/layout.js"></script>
+  <script src="/pager.js"></script>
+  <script src="/rail.js"></script>
+  <script src="/editor.js"></script>
+  <script src="/modules/weather.js"></script>
+  <script src="/modules/discord.js"></script>
+  <script src="/modules/media.js"></script>
+  <script src="/modules/claude.js"></script>
+  <script src="/modules/steam.js"></script>
+  <script src="/modules/phone.js"></script>
+  <script src="/modules/timer.js"></script>
+  <script src="/modules/pc.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+# Dependabot looks for new versions of the npm packages once a week and opens a pull request for each.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "08:00"
+      timezone: Europe/Berlin
+    open-pull-requests-limit: 5
