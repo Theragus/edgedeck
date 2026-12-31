@@ -12,7 +12,8 @@ claude-feed.json
 # built by mouse-guard/build.ps1
 mouse-guard/bin/
 
-# temp files from the atomic layout.json write
+# per-device dashboard layout and temporary files from its atomic write
+/layout.json
 *.tmp
 
 # secrets never live in this folder (they are in %APPDATA%\edgedeck), but just in case

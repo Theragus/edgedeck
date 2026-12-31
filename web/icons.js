@@ -13,6 +13,7 @@ window.Icons = (function () {
     speakerOff: w('<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9l5 6M21 9l-5 6"/>'),
     list: w('<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01" stroke-width="3"/>'),
     leave: w('<path d="M3.5 14.5c4.6-4.4 12.4-4.4 17 0l-2.2 2.4-3.3-1.6v-2.6a12 12 0 0 0-6 0v2.6l-3.3 1.6z"/>'),
+    discord: w('<path fill="currentColor" stroke="none" fill-rule="evenodd" d="M5 5Q7 4 9 3.8L10 5Q12 4.7 14 5L15 3.8Q17 4 19 5Q22 10 22 17Q20 19 16.5 20L15.3 18L17.6 16.7Q12 19 6.4 16.7L8.7 18L7.5 20Q4 19 2 17Q2 10 5 5ZM10 12.5a1.8 2.1 0 1 1-3.6 0 1.8 2.1 0 1 1 3.6 0ZM17.6 12.5a1.8 2.1 0 1 1-3.6 0 1.8 2.1 0 1 1 3.6 0Z"/>'),
     voice: w('<path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/>'),
     code: w('<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>'),
     checks: w('<path d="M2 12.5l4 4L14 8"/><path d="M10 15.5l1 1L19 8"/>'),

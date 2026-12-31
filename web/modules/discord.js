@@ -1,6 +1,6 @@
 /* Discord-Panel: Sprachkanal, Teilnehmer, Mikro/Ton, Lautstärken, Kanalwechsel, Benachrichtigungen.
  * Touch: Mikro/Kopfhörer-Knopf, Regler; Teilnehmer antippen = Lautstärke / für mich stummschalten;
- * Listen-Knopf = Server & Sprachkanäle (antippen = beitreten); roter Knopf = Kanal verlassen. */
+ * Discord-Symbol = Server & Sprachkanäle (antippen = beitreten); roter Knopf = Kanal verlassen. */
 (function () {
   var A;
   var state = null;
@@ -55,7 +55,7 @@
     A.setIcon(A.$("dcDeaf"), v.deaf ? "headphonesOff" : "headphones");
     A.$("dcMute").classList.toggle("off", Boolean(v.mute || v.deaf));
     A.$("dcDeaf").classList.toggle("off", Boolean(v.deaf));
-    A.setIcon(A.$("dcBrowse"), "list");
+    A.setIcon(A.$("dcBrowse"), "discord");
     A.setIcon(A.$("dcLeave"), "leave");
     A.$("dcLeave").disabled = !ch;
 

@@ -81,7 +81,7 @@ export function normalizeLayout(input) {
       const rows = w.rows === undefined ? 2 : Number(w.rows);
       if (!Number.isInteger(cols) || cols < 1 || cols > COLUMNS) throw new Error("Ungültige Widget-Breite.");
       if (rows !== 1 && rows !== 2) throw new Error("Ungültige Widget-Höhe.");
-      const size = /^[sml]$/.test(String(w.size || "")) ? String(w.size) : null;
+      const size = /^[skml]$/.test(String(w.size || "")) ? String(w.size) : null;
       const hasPos = Number.isInteger(w.col) && Number.isInteger(w.row);
       return { id: wid, size, cols, rows, col: hasPos ? w.col : null, row: hasPos ? w.row : null };
     });

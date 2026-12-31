@@ -1,5 +1,5 @@
 /* Layout: verteilt die Panels aus index.html auf Seiten (gespeichertes Layout aus layout.json oder Standard).
- * Jede Seite ist ein Raster aus 12 Spalten und 2 Reihen. Widgets haben feste Größen (S/M/L = Spalten x Reihen,
+ * Jede Seite ist ein Raster aus 12 Spalten und 2 Reihen. Widgets haben feste Größen (S/K/M/L = Spalten x Reihen,
  * siehe data-sizes in index.html) und einen festen Platz (col/row) - Lücken zwischen Widgets bleiben frei.
  * Läuft direkt beim Laden (vor dem ersten Zeichnen), damit das alte Layout nicht aufblitzt.
  * Die Panels werden nur verschoben, nie neu erzeugt - die Module behalten ihre Elemente. */
@@ -8,8 +8,8 @@ window.EdgeLayout = (function () {
   var COLS = 12;
   var ROWS = 2;
   var MAX_PAGES = 6; // more page buttons do not fit into the right bar
-  var SIZE_ORDER = ["s", "m", "l"];
-  var SIZE_NAMES = { s: "Klein", m: "Mittel", l: "Groß" };
+  var SIZE_ORDER = ["s", "k", "m", "l"];
+  var SIZE_NAMES = { s: "Klein", k: "Kompakt", m: "Mittel", l: "Groß" };
   var pager = document.getElementById("pager");
   var store = document.getElementById("widgetStore");
   var catalog = {}; // widget id -> { id, el, label, title, icon, sizes: { s: {cols, rows} ... }, size }
@@ -67,7 +67,7 @@ window.EdgeLayout = (function () {
   }
 
   // A free spot for w when its wanted place (near) is taken; null = no room on the page.
-  // Used when a widget is dropped on a taken place, grows with S/M/L, or comes in from "Widget hinzufügen".
+  // Used when a widget is dropped on a taken place, grows with S/K/M/L, or comes in from "Widget hinzufügen".
   // Rule: simply the first free spot, top row first, left to right.
   function nearestSpot(placed, w, near, skipId) {
     var spots = freeSpots(placed, w, skipId);
@@ -94,7 +94,7 @@ window.EdgeLayout = (function () {
   function parseSizes(text) {
     var out = {};
     String(text || "").split(",").forEach(function (part) {
-      var m = /^\s*([sml])\s*:\s*(\d{1,2})x([12])\s*$/.exec(part);
+      var m = /^\s*([skml])\s*:\s*(\d{1,2})x([12])\s*$/.exec(part);
       if (m) out[m[1]] = { cols: Math.min(COLS, Number(m[2])), rows: Number(m[3]) };
     });
     return out;
@@ -232,6 +232,7 @@ window.EdgeLayout = (function () {
   try { currentPage = Number(sessionStorage.getItem("edgedeck.page")) || 0; } catch (e) { /* ignore */ }
 
   function setPlacement(el, w) {
+    el.toggleAttribute("data-divider", w.col > 0);
     el.setAttribute("data-size", w.size);
     el.setAttribute("data-cols", w.cols);
     el.setAttribute("data-rows", w.rows);
@@ -296,6 +297,7 @@ window.EdgeLayout = (function () {
       var id = old.getAttribute("data-w");
       if (!catalog[id]) return;
       var m = snapshot(id);
+      m.toggleAttribute("data-divider", old.hasAttribute("data-divider"));
       ["data-size", "data-cols", "data-rows"].forEach(function (a) { m.setAttribute(a, old.getAttribute(a)); });
       m.style.gridColumn = old.style.gridColumn;
       m.style.gridRow = old.style.gridRow;

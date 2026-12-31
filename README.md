@@ -21,19 +21,27 @@ erreichbar (127.0.0.1).
 
 ## Ansichten
 
-Die Seiten lassen sich mit dem Finger durchwischen und frei zusammenstellen. Die Bilder zeigen Beispieldaten.
+Das Standardlayout „Tiefsee“ hat drei Seiten. Wischen oder Antippen eines Symbols rechts wechselt die Seite.
+Der apricotfarbene Strich markiert die aktive Seite. Die Bilder zeigen Beispieldaten.
 
-**Wiedergabe und Claude**
+Auf der Übersicht öffnet „5 Tage“ die Tagesvorhersage. Einen Tag antippen, um dessen Stundenwerte zu sehen.
+Der Luftqualitätsindex (LQI) öffnet die Messwerte. Das Discord-Symbol öffnet die Kanalauswahl.
 
-![Wiedergabe mit Cover und Steuerung, daneben das Claude-Widget](docs/screenshots/wiedergabe.png)
+**Medien und PC**
 
-**Steam**
+![Musik, CPU- und GPU-Verlauf und zuletzt gespielte Titel](docs/screenshots/wiedergabe.png)
 
-![Steam-Downloads mit Fortschritt und zuletzt gespielte Spiele](docs/screenshots/steam.png)
+Die Wellenform ist eine stilisierte Zeitleiste. Die farbige Strecke zeigt den Wiedergabefortschritt.
+Wenn die App das Springen unterstützt, tippe auf die gewünschte Stelle. In der Spieleliste lassen sich
+weitere Titel durch horizontales Wischen erreichen.
 
-**PC und Smartphone**
+**Smartphone, Claude und Steam**
 
-![CPU- und Grafikkarten-Auslastung, Smartphone-Meldungen, Wiedergabe und Spiele in klein](docs/screenshots/pc-smartphone.png)
+![Smartphone-Meldungen, Claude und laufende Downloads](docs/screenshots/steam.png)
+
+**Beispiel für ein eigenes Layout**
+
+![PC und Smartphone neben zwei übereinander angeordneten kleinen Widgets](docs/screenshots/pc-smartphone.png)
 
 ## Widgets
 
@@ -123,14 +131,16 @@ Antippen des Xeneon nicht dorthin springt. Während einer Berührung steht der Z
 Auf den Stift in der rechten Leiste tippen:
 
 - Widget ziehen, um es zu verschieben. Am linken oder rechten Rand halten, um es auf die Nachbarseite mitzunehmen.
-- Mit den Größenknöpfen (S, M, L) zwischen den verfügbaren Größen wechseln.
+- Mit den Größenknöpfen (S, K für Kompakt, M, L) zwischen den verfügbaren Größen wechseln.
 - × nimmt es vom Dashboard (es läuft im Hintergrund weiter). Die gestrichelte Fläche mit + oder „+ Widget“ fügt es
   wieder hinzu.
 - Die Leiste unten ändert die Seite (Name, Symbol, Reihenfolge, Löschen), legt neue Seiten an, stellt das
   Standardlayout wieder her und verwirft oder speichert die Änderungen („Fertig“).
 
-Gespeichert wird in `layout.json`. Ohne diese Datei gilt das Standardlayout aus `web/index.html`. Nicht gespeicherte
-Änderungen überstehen ein Neuladen der Seite.
+„Fertig“ speichert die Anordnung lokal in `layout.json`. Git ignoriert die Datei. Ohne sie gilt das Standardlayout
+aus `web/index.html`. Falls ein eigenes Layout aktiv ist, lässt sich „Tiefsee“ über Stift → „Standard“ → „Wirklich
+zurücksetzen?“ → „Fertig“ wiederherstellen. Das ersetzt die bisherige Anordnung. Nicht gespeicherte Änderungen
+überstehen ein Neuladen der Seite.
 
 ## Dateien
 
@@ -140,7 +150,7 @@ Gespeichert wird in `layout.json`. Ohne diese Datei gilt das Standardlayout aus 
 - `show-on-edge.ps1`: öffnet und überwacht das Dashboard auf dem Xeneon.
 - `edgedeck.config.json`: Port, aktive Module und Einstellungen. Nach Änderungen `neustart.cmd` ausführen.
 - `edgedeck.local.json`: optional, für persönliche Werte (siehe Einrichten). Git ignoriert diese Datei.
-- `layout.json`: das gespeicherte Layout.
+- `layout.json`: optionales persönliches Layout, lokal gespeichert und von Git ignoriert.
 - `AGENTS.md`: Projektregeln für KI-Assistenten. `CLAUDE.md` verweist nur darauf.
 - `claude-feed.json`: Meldungen von Claude für das Claude-Widget. Git ignoriert diese Datei.
 - `logs/`: kleine Diagnoseprotokolle ohne Nachrichteninhalte. Das Server-Protokoll liegt in

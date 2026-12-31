@@ -23,7 +23,10 @@
 
   function mark(i) {
     var btns = $("railPages").children;
-    for (var k = 0; k < btns.length; k++) btns[k].classList.toggle("active", k === i);
+    for (var k = 0; k < btns.length; k++) {
+      btns[k].classList.toggle("active", k === i);
+      btns[k].setAttribute("aria-current", k === i ? "page" : "false");
+    }
   }
 
   function running(at, kind) {

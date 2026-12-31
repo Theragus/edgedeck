@@ -147,6 +147,12 @@
   EdgeDeck.register("weather", {
     init: function (api) {
       A = api;
+      A.$("wxMore").addEventListener("click", function () {
+        var expanded = A.$("p-weather").classList.toggle("wx-expanded");
+        this.setAttribute("aria-expanded", String(expanded));
+        this.textContent = expanded ? "Zurück" : "5 Tage";
+        if (!expanded && last) { selectedDay = null; renderHours(); }
+      });
       A.$("wxNow").addEventListener("click", function () {
         A.toast("Wetter", "Wird aktualisiert …", false, null, 3);
         A.cmd("weather", "refresh").catch(function () {});

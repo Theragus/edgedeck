@@ -185,8 +185,8 @@
   // With an area (a tapped free field) only places inside that area count, starting at its left end.
   function sizeFor(id, widgets, area) {
     var m = cat()[id];
-    var list = EdgeLayout.sizes(id).slice();
-    list.sort(function (a, b) { return (b === m.size) - (a === m.size) || "sml".indexOf(b) - "sml".indexOf(a); });
+    var list = EdgeLayout.sizes(id).reverse();
+    list.sort(function (a, b) { return (b === m.size) - (a === m.size); });
     for (var n = 0; n < list.length; n++) {
       var w = EdgeLayout.entry(id, list[n]);
       if (!area) {

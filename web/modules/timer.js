@@ -57,7 +57,7 @@
     setMs = Math.max(60000, Math.min(24 * 3600000, setMs + delta));
     render();
     clearTimeout(setTimer);
-    setTimer = setTimeout(function () { A.cmd("timer", "set", { ms: setMs }).catch(function () {}); }, 500);
+    setTimer = setTimeout(function () { setTimer = null; A.cmd("timer", "set", { ms: setMs }).catch(function () {}); }, 500);
   }
 
   function update(state) {
