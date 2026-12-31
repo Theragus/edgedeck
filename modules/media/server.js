@@ -157,9 +157,13 @@ export default function create(ctx) {
       child?.stdin.end();
       child?.kill();
     },
-    async command(action, params) {
-      const allowed = { playPause: {}, next: {}, previous: {}, seek: { seconds: Number(params.seconds) || 0 }, select: { app: String(params.app || "") } };
-      if (!(action in allowed)) throw new Error(`Unbekannte Aktion ${action}`);
+    async command(action, params = {}) {
+      const allowed = {
+        playPause: {}, next: {}, previous: {}, shuffle: {}, repeat: {},
+        seek: { seconds: Number(params.seconds) || 0 },
+        select: { app: String(params.app || "") },
+      };
+      if (!Object.hasOwn(allowed, action)) throw new Error(`Unbekannte Aktion ${action}`);
       if (!child) throw new Error("Medien-Helfer läuft nicht.");
       child.stdin.write(JSON.stringify({ cmd: action, ...allowed[action] }) + "\n");
       return { ok: true };

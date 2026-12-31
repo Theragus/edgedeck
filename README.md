@@ -21,8 +21,9 @@ erreichbar (127.0.0.1).
 
 ## Ansichten
 
-Das Standardlayout „Tiefsee“ hat drei Seiten. Wischen oder Antippen eines Symbols rechts wechselt die Seite.
-Der apricotfarbene Strich markiert die aktive Seite. Die Bilder zeigen Beispieldaten.
+Das Standardlayout „Blaue Stunde“ hat drei Seiten. Wischen oder Antippen eines Symbols rechts wechselt die Seite.
+Der mintgrüne Strich markiert die aktive Seite. Das Küstenbild und die Brandung sind lokal gespeichert.
+Die Bilder zeigen Beispieldaten.
 
 Auf der Übersicht öffnet „5 Tage“ die Tagesvorhersage. Einen Tag antippen, um dessen Stundenwerte zu sehen.
 Der Luftqualitätsindex (LQI) öffnet die Messwerte. Das Discord-Symbol öffnet die Kanalauswahl.
@@ -31,7 +32,8 @@ Der Luftqualitätsindex (LQI) öffnet die Messwerte. Das Discord-Symbol öffnet 
 
 ![Musik, CPU- und GPU-Verlauf und zuletzt gespielte Titel](docs/screenshots/wiedergabe.png)
 
-Die Wellenform ist eine stilisierte Zeitleiste. Die farbige Strecke zeigt den Wiedergabefortschritt.
+Die mintgrüne Leiste zeigt den Wiedergabefortschritt. Zufallswiedergabe und Wiederholen sind verfügbar,
+wenn der aktive Windows-Player die Steuerung unterstützt. Wiederholen wechselt zwischen Liste, Titel und Aus.
 Wenn die App das Springen unterstützt, tippe auf die gewünschte Stelle. In der Spieleliste lassen sich
 weitere Titel durch horizontales Wischen erreichen.
 
@@ -138,7 +140,7 @@ Auf den Stift in der rechten Leiste tippen:
   Standardlayout wieder her und verwirft oder speichert die Änderungen („Fertig“).
 
 „Fertig“ speichert die Anordnung lokal in `layout.json`. Git ignoriert die Datei. Ohne sie gilt das Standardlayout
-aus `web/index.html`. Falls ein eigenes Layout aktiv ist, lässt sich „Tiefsee“ über Stift → „Standard“ → „Wirklich
+aus `web/index.html`. Falls ein eigenes Layout aktiv ist, lässt sich „Blaue Stunde“ über Stift → „Standard“ → „Wirklich
 zurücksetzen?“ → „Fertig“ wiederherstellen. Das ersetzt die bisherige Anordnung. Nicht gespeicherte Änderungen
 überstehen ein Neuladen der Seite.
 

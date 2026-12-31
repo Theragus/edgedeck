@@ -11,6 +11,7 @@ $utf8 = New-Object System.Text.UTF8Encoding($false)
 Add-Type -AssemblyName System.Runtime.WindowsRuntime
 $null = [Windows.Media.Control.GlobalSystemMediaTransportControlsSessionManager, Windows.Media.Control, ContentType = WindowsRuntime]
 $null = [Windows.Media.Control.GlobalSystemMediaTransportControlsSessionMediaProperties, Windows.Media.Control, ContentType = WindowsRuntime]
+$null = [Windows.Media.MediaPlaybackAutoRepeatMode, Windows.Media, ContentType = WindowsRuntime]
 $null = [Windows.Storage.Streams.IRandomAccessStreamWithContentType, Windows.Storage.Streams, ContentType = WindowsRuntime]
 $null = [Windows.Storage.Streams.DataReader, Windows.Storage.Streams, ContentType = WindowsRuntime]
 $null = [Windows.Storage.Streams.IInputStream, Windows.Storage.Streams, ContentType = WindowsRuntime]
@@ -54,6 +55,11 @@ $propsType = [Windows.Media.Control.GlobalSystemMediaTransportControlsSessionMed
 $manager = Await ($mgrType::RequestAsync()) $mgrType
 
 $preferredId = $null
+$nextRepeat = @{
+    None  = [Windows.Media.MediaPlaybackAutoRepeatMode]::List
+    List  = [Windows.Media.MediaPlaybackAutoRepeatMode]::Track
+    Track = [Windows.Media.MediaPlaybackAutoRepeatMode]::None
+}
 
 function Get-Session {
     $sessions = @($manager.GetSessions())
@@ -140,6 +146,11 @@ function Publish-State {
             canNext      = [bool]$pb.Controls.IsNextEnabled
             canPrevious  = [bool]$pb.Controls.IsPreviousEnabled
             canSeek      = [bool]$pb.Controls.IsPlaybackPositionEnabled
+            # Both mode properties are nullable. Toggling requires a known starting state.
+            canShuffle   = $pb.Controls.IsShuffleEnabled -and $null -ne $pb.IsShuffleActive
+            canRepeat    = $pb.Controls.IsRepeatEnabled -and $nextRepeat.ContainsKey([string]$pb.AutoRepeatMode)
+            shuffle      = [bool]$pb.IsShuffleActive
+            repeat       = if ($null -eq $pb.AutoRepeatMode) { 'None' } else { [string]$pb.AutoRepeatMode }
             position     = Seconds $tl.Position
             duration     = Seconds ($tl.EndTime - $tl.StartTime)
             updatedAt    = $tl.LastUpdatedTime.ToUnixTimeMilliseconds()
@@ -190,6 +201,19 @@ function Invoke-MediaCommand($line) {
         'next'      { $null = Await ($s.TrySkipNextAsync()) ([bool]) }
         'previous'  { $null = Await ($s.TrySkipPreviousAsync()) ([bool]) }
         'seek'      { $null = Await ($s.TryChangePlaybackPositionAsync([long]([double]$c.seconds * 10000000))) ([bool]) }
+        'shuffle' {
+            $pb = $s.GetPlaybackInfo()
+            if ($pb.Controls.IsShuffleEnabled -and $null -ne $pb.IsShuffleActive) {
+                $null = Await ($s.TryChangeShuffleActiveAsync(-not $pb.IsShuffleActive)) ([bool])
+            }
+        }
+        'repeat' {
+            $pb = $s.GetPlaybackInfo()
+            $mode = $nextRepeat[[string]$pb.AutoRepeatMode]
+            if ($pb.Controls.IsRepeatEnabled -and $null -ne $mode) {
+                $null = Await ($s.TryChangeAutoRepeatModeAsync($mode)) ([bool])
+            }
+        }
     }
 }
 

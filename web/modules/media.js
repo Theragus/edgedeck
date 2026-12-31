@@ -86,6 +86,15 @@
     A.$("mdPrev").disabled = !c.canPrevious;
     A.$("mdNext").disabled = !c.canNext;
     A.$("mdPlay").disabled = !c.canPlayPause;
+    var shuffle = A.$("mdShuffle");
+    var repeat = A.$("mdRepeat");
+    A.setIcon(shuffle, "shuffle");
+    A.setIcon(repeat, c.repeat === "Track" ? "repeatOne" : "repeat");
+    shuffle.disabled = !c.canShuffle;
+    repeat.disabled = !c.canRepeat;
+    shuffle.setAttribute("aria-pressed", String(Boolean(c.shuffle)));
+    repeat.setAttribute("aria-pressed", String(c.repeat === "List" || c.repeat === "Track"));
+    repeat.setAttribute("aria-label", c.repeat === "List" ? "Liste wiederholen" : c.repeat === "Track" ? "Titel wiederholen" : "Wiederholen");
     A.$("mdArtWrap").classList.toggle("paused", !playing());
   }
 

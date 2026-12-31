@@ -7,7 +7,11 @@ window.Icons = (function () {
   var mic = '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/>';
   var phones = '<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/>';
   var cloud = '<path d="M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6.2 9.2 4.5 4.5 0 0 0 7 18z"/>';
+  var loop = '<path d="M17 2l3 3-3 3M20 5H8a5 5 0 0 0-5 5v2M7 22l-3-3 3-3M4 19h12a5 5 0 0 0 5-5v-2"/>';
   return {
+    shuffle: w('<path d="M3 6h2c5 0 9 12 14 12h2m-3-3 3 3-3 3M3 18h2c2 0 3.5-1.6 5-3.5M14 9.5C15.5 7.6 17 6 19 6h2m-3-3 3 3-3 3"/>'),
+    repeat: w(loop),
+    repeatOne: w(loop + '<path d="M10.5 10 12.5 9v6"/>'),
     mic: w(mic), micOff: w(mic + slash), headphones: w(phones), headphonesOff: w(phones + slash),
     speaker: w('<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>'),
     speakerOff: w('<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9l5 6M21 9l-5 6"/>'),
