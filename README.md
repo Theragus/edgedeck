@@ -164,3 +164,7 @@ Gespeichert wird in `layout.json`. Ohne diese Datei gilt das Standardlayout aus 
   Nutzung.
 - EdgeDeck ist ein privates Projekt und steht in keiner Verbindung zu CORSAIR, Discord, Valve, Microsoft, Riot Games
   oder Anthropic. Die Spiele, Namen und Bilder in den Screenshots sind erfunden.
+
+## Lizenz
+
+[MIT](LICENSE): Der Code darf frei genutzt, geändert und weitergegeben werden, solange der Lizenztext dabei bleibt.

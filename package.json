@@ -2,6 +2,7 @@
   "name": "edgedeck",
   "version": "0.1.0",
   "description": "Local touch dashboard for the CORSAIR XENEON EDGE (German UI).",
+  "license": "MIT",
   "type": "module",
   "private": true,
   "scripts": {
