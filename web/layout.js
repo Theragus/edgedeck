@@ -293,7 +293,9 @@ window.EdgeLayout = (function () {
   // copy the live panels into their mirrors again (before a swipe shows a neighbouring page)
   function refreshMirrors() {
     if (held) return;
-    Array.prototype.forEach.call(pager.querySelectorAll(".page > .mirror"), function (old) {
+    var mirrors = pager.querySelectorAll(".page > .mirror");
+    if (!mirrors.length) return;
+    Array.prototype.forEach.call(mirrors, function (old) {
       var id = old.getAttribute("data-w");
       if (!catalog[id]) return;
       var m = snapshot(id);
@@ -303,6 +305,8 @@ window.EdgeLayout = (function () {
       m.style.gridRow = old.style.gridRow;
       old.parentNode.replaceChild(m, old);
     });
+    // Let size-dependent widgets adapt their copies to the destination grid.
+    window.dispatchEvent(new CustomEvent("edgedeck:mirrors"));
   }
 
   // ---------------------------------------------------------------- put the panels where the layout says

@@ -34,8 +34,8 @@ Der Luftqualitätsindex (LQI) öffnet die Messwerte. Das Discord-Symbol öffnet 
 
 Die mintgrüne Leiste zeigt den Wiedergabefortschritt. Zufallswiedergabe und Wiederholen sind verfügbar,
 wenn der aktive Windows-Player die Steuerung unterstützt. Wiederholen wechselt zwischen Liste, Titel und Aus.
-Wenn die App das Springen unterstützt, tippe auf die gewünschte Stelle. In der Spieleliste lassen sich
-weitere Titel durch horizontales Wischen erreichen.
+Wenn die App das Springen unterstützt, tippe auf die gewünschte Stelle.
+„Zuletzt gespielt“ zeigt auch in Größe K bis zu fünf Spiele gleichzeitig. Wischen über den Spielen wechselt die Seite.
 
 **Smartphone, Claude und Steam**
 
@@ -180,4 +180,8 @@ zurücksetzen?“ → „Fertig“ wiederherstellen. Das ersetzt die bisherige A
 
 ## Lizenz
 
-[MIT](LICENSE): Der Code darf frei genutzt, geändert und weitergegeben werden, solange der Lizenztext dabei bleibt.
+EdgeDeck steht unter der [MIT-Lizenz](LICENSE).
+
+Die Hintergrundbilder [kueste.jpg](web/kueste.jpg) und [brandung.jpg](web/brandung.jpg) wurden für EdgeDeck
+mit der Bildgenerierung von OpenAI in ChatGPT erstellt und als JPEG gespeichert. Für beide Bilder gilt
+ebenfalls die [MIT-Lizenz des Projekts](LICENSE), soweit daran Rechte bestehen.

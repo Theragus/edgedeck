@@ -30,26 +30,48 @@
     return d;
   }
 
-  function renderHours() {
-    var box = A.$("wxHours");
+  function renderHours(panel) {
+    panel = panel || A.$("p-weather");
+    var box = panel.querySelector(".wx-hours");
     box.textContent = "";
     var hours;
-    var label = A.$("wxHoursLabel");
-    if (selectedDay && last.dayHours && last.dayHours[selectedDay]) {
+    var label = panel.querySelector(".wx-label");
+    var showDays = panel.dataset.size === "m" || panel.classList.contains("wx-expanded");
+    var day = showDays ? selectedDay : null;
+    if (day && last.dayHours && last.dayHours[day]) {
       // 8 Werte über den Tag (alle 3 Stunden)
-      hours = last.dayHours[selectedDay].filter(function (_h, i) { return i % 3 === 0; }).slice(0, 8);
-      label.textContent = longDayFmt.format(new Date(selectedDay + "T12:00:00")) + " – alle 3 Stunden";
+      hours = last.dayHours[day].filter(function (_h, i) { return i % 3 === 0; }).slice(0, 8);
+      label.textContent = longDayFmt.format(new Date(day + "T12:00:00")) + " – alle 3 Stunden";
     } else {
-      selectedDay = null;
+      day = null;
       hours = (last.hours || []).slice(0, 8);
       label.textContent = "";
     }
+    if (panel === A.$("p-weather")) selectedDay = day;
     hours.forEach(function (h) {
       box.appendChild(cell("wx-hour", [["h", hhmm(h.time)], ["i", iconName(h.kind)], ["t", deg(h.temp)], ["r", h.rain ? h.rain + " %" : ""]]));
     });
-    document.querySelectorAll(".wx-day").forEach(function (el) {
-      el.classList.toggle("selected", el.getAttribute("data-date") === selectedDay);
+    panel.querySelectorAll(".wx-day").forEach(function (el) {
+      el.classList.toggle("selected", el.getAttribute("data-date") === day);
     });
+  }
+
+  function setExpanded(expanded) {
+    A.$("p-weather").classList.toggle("wx-expanded", expanded);
+    A.$("wxMore").setAttribute("aria-expanded", String(expanded));
+    A.$("wxMore").textContent = expanded ? "Zurück" : "5 Tage";
+  }
+
+  function syncForecast() {
+    var panel = A.$("p-weather");
+    if (panel.dataset.size !== "k" && panel.classList.contains("wx-expanded")) setExpanded(false);
+    if (last && selectedDay) renderHours();
+    syncMirrors();
+  }
+
+  // A collapsed K copy must show upcoming hours even while M displays a selected day.
+  function syncMirrors() {
+    if (last) document.querySelectorAll('[data-mid="p-weather"]:has(.wx-day.selected)').forEach(renderHours);
   }
 
   // ---------------------------------------------------------------- Luftqualität (Europäischer LQI)
@@ -147,11 +169,12 @@
   EdgeDeck.register("weather", {
     init: function (api) {
       A = api;
+      window.addEventListener("edgedeck:layout", syncForecast);
+      window.addEventListener("edgedeck:widgets", syncForecast);
+      window.addEventListener("edgedeck:mirrors", syncMirrors);
       A.$("wxMore").addEventListener("click", function () {
-        var expanded = A.$("p-weather").classList.toggle("wx-expanded");
-        this.setAttribute("aria-expanded", String(expanded));
-        this.textContent = expanded ? "Zurück" : "5 Tage";
-        if (!expanded && last) { selectedDay = null; renderHours(); }
+        setExpanded(!A.$("p-weather").classList.contains("wx-expanded"));
+        if (last) renderHours();
       });
       A.$("wxNow").addEventListener("click", function () {
         A.toast("Wetter", "Wird aktualisiert …", false, null, 3);

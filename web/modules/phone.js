@@ -41,18 +41,29 @@
     return c;
   }
 
-  // newest notifications that came from the phone (Phone Link shows them in Windows):
-  // 1 card at half height, up to 4 at full height, "+ N weitere" for the rest
-  function renderLast() {
-    var all = window.Notifier && Notifier.matching ? Notifier.matching(function (x) { return x.app && PHONE_APP.test(x.app); }) : [];
-    var max = A.$("p-phone").getAttribute("data-rows") === "2" ? 4 : 1;
-    var box = A.$("phNotes");
+  // Measure each panel separately: mirrors can have a different size from the live widget.
+  function renderCards(panel, all) {
+    var max = panel.getAttribute("data-rows") === "2" ? 4 : 1;
+    var box = panel.querySelector(".ph-notes");
+    var more = panel.querySelector(".ph-more");
     box.textContent = "";
     all.slice(0, max).forEach(function (n) { box.appendChild(card(n)); });
-    A.show("phEmpty", all.length === 0);
-    var rest = all.length - max;
-    A.show("phMore", rest > 0);
-    A.$("phMore").textContent = rest > 0 ? "+ " + rest + " weitere · Tippen öffnet Smartphone-Link" : "";
+    A.show(panel.querySelector(".ph-empty"), all.length === 0);
+
+    // Reserve room for the footer before measuring. Removing a card can add the footer.
+    while (true) {
+      var rest = all.length - box.childElementCount;
+      A.show(more, rest > 0);
+      more.textContent = rest > 0 ? "+ " + rest + " weitere · Tippen öffnet Smartphone-Link" : "";
+      var last = box.lastElementChild;
+      if (!last || last.getBoundingClientRect().bottom <= box.getBoundingClientRect().bottom) break;
+      last.remove();
+    }
+  }
+  function renderLast(event) {
+    var selector = event && event.type === "edgedeck:mirrors" ? '[data-mid="p-phone"]' : '#p-phone, [data-mid="p-phone"]';
+    var all = window.Notifier && Notifier.matching ? Notifier.matching(function (x) { return x.app && PHONE_APP.test(x.app); }) : [];
+    document.querySelectorAll(selector).forEach(function (panel) { renderCards(panel, all); });
   }
   function update(s) {
     var p = s && s.phone;
@@ -77,6 +88,10 @@
       window.addEventListener("edgedeck:notifications", renderLast);
       window.addEventListener("edgedeck:layout", renderLast); // S <-> M changes how many cards fit
       window.addEventListener("edgedeck:widgets", renderLast); // moved to a page where it has another size
+      window.addEventListener("edgedeck:mirrors", renderLast);
+      var resize = new ResizeObserver(renderLast);
+      resize.observe(A.$("p-phone").querySelector(".ph-main"));
+      resize.observe(A.$("p-phone").querySelector(".ph-head"));
       renderLast();
       document.getElementById("p-phone").addEventListener("click", function (ev) {
         if (ev.target.closest("[data-ph='open']")) A.cmd("phone", "openPhoneLink").catch(function () {});
